@@ -41,10 +41,10 @@ npm install
 ```
 
 ### 2. Set up environment variables
-The `.env` file is pre-configured with your Neon DB URL:
+Create a local `.env` file with your own Neon DB URL:
 ```
-DATABASE_URL="postgresql://neondb_owner:npg_RwG75KHIcWDL@ep-floral-wind-ang5h97b-pooler.c-6.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
-JWT_SECRET="hitesh_portfolio_jwt_secret_key_2024_very_secure"
+DATABASE_URL=<your_database_connection_url>
+JWT_SECRET=<generate_a_unique_random_secret>
 NEXT_PUBLIC_BASE_URL="http://localhost:3000"
 ```
 
@@ -73,7 +73,7 @@ Admin panel at: **http://localhost:3000/login**
 |---|---|
 | URL | `/login` (not linked in navbar) |
 | Username | `hitesh` |
-| Password | `kk21kk21` |
+| Password | Set a unique local password |
 
 After login → redirected to `/admin/dashboard`
 
@@ -208,3 +208,8 @@ await resend.emails.send({ from: '...', to: '...', subject: '...', html: '...' }
 ---
 
 Built with ❤️ by Hitesh Suthar
+
+
+### Security note
+
+Use unique local development credentials. Do not commit actual `.env` files, database URLs, passwords or signing keys. Rotate any credentials previously committed or shared; deleting them from this README does not remove them from Git history.
