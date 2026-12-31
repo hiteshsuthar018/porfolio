@@ -1,37 +1,17 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './portfolio.css';
 
+const title = 'Hitesh Suthar | Software Developer · Agentic AI & Full-Stack';
+const description = 'Associate Software Developer building agentic AI applications, full-stack products and reliable backend systems. Explore selected projects, experience and technical skills.';
 export const metadata: Metadata = {
-  title: 'Hitesh Suthar | Full Stack Developer',
-  description: 'Full Stack Developer specializing in React, Next.js, Node.js, and cloud-native architectures. Building scalable web applications with modern technologies.',
-  keywords: ['Full Stack Developer', 'React', 'Next.js', 'Node.js', 'JavaScript', 'TypeScript', 'Hitesh Suthar'],
+  title,
+  description,
   authors: [{ name: 'Hitesh Suthar' }],
-  openGraph: {
-    title: 'Hitesh Suthar | Full Stack Developer',
-    description: 'Full Stack Developer specializing in React, Next.js, Node.js, and cloud-native architectures.',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Hitesh Suthar | Full Stack Developer',
-    description: 'Full Stack Developer specializing in React, Next.js, Node.js, and cloud-native architectures.',
-  },
+  openGraph: { title, description, type: 'website' },
+  twitter: { card: 'summary', title, description },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body className="noise">
-        {children}
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en"><body>{children}</body></html>;
 }

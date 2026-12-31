@@ -2,21 +2,23 @@ import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 import { NextRequest } from 'next/server';
 
-const SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || 'hitesh_portfolio_jwt_secret_key_2024_very_secure'
-);
+function signingSecret() {
+  const value = process.env.JWT_SECRET;
+  if (!value || value.length < 32) throw new Error('Configure a unique JWT_SECRET of at least 32 characters.');
+  return new TextEncoder().encode(value);
+}
 
 export async function createToken(payload: { username: string; id: string }) {
   return new SignJWT(payload)
     .setProtectedHeader({ alg: 'HS256' })
     .setExpirationTime('7d')
     .setIssuedAt()
-    .sign(SECRET);
+    .sign(signingSecret());
 }
 
 export async function verifyToken(token: string) {
   try {
-    const { payload } = await jwtVerify(token, SECRET);
+    const { payload } = await jwtVerify(token, signingSecret(), { algorithms: ['HS256'] });
     return payload as { username: string; id: string };
   } catch {
     return null;

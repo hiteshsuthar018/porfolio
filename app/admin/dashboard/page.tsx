@@ -25,7 +25,7 @@ export default async function DashboardPage() {
     <div className="max-w-5xl">
       <div className="mb-8">
         <h1 className="font-display text-3xl font-bold text-[#f0f0ff] mb-2">Dashboard</h1>
-        <p className="text-[#8888aa]">Welcome back! Manage your portfolio content here.</p>
+        <p className="text-[#8888aa]">The public portfolio uses reviewed content in Git by default. To enable the database CMS, seed the current content and set PORTFOLIO_CONTENT_SOURCE=database.</p>
       </div>
 
       {/* Stats */}

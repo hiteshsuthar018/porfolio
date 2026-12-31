@@ -1,215 +1,33 @@
-# 🚀 Hitesh Suthar — Portfolio
+# Hitesh Suthar — Engineering portfolio
 
-A premium, animated developer portfolio built with **Next.js 14**, **Three.js (React Three Fiber)**, **Framer Motion**, and **PostgreSQL (Neon DB)** via Prisma ORM.
+A restrained, responsive portfolio for software engineering, agentic AI and full-stack projects. The public pages are lightweight server-rendered Next.js pages. They deliberately avoid the previous 3D hero, animated cursor, skill percentages and simulated contact form.
 
----
+## Run locally
 
-## ✨ Features
-
-- **3D Hero Background** — Floating geometries, animated star field via React Three Fiber
-- **Smooth Scroll** — Lenis-powered buttery smooth scrolling
-- **Framer Motion** — Section reveal, stagger animations, hover effects, parallax
-- **Custom Cursor** — Magnetic trailing cursor ring
-- **Dark Theme** — Premium dark UI with cyan/blue accent glow system
-- **Admin Panel** — Full CMS at `/admin` (JWT-protected, not linked in UI)
-- **Fully Responsive** — Mobile-first, tested on all breakpoints
-- **SEO Optimized** — Metadata, OpenGraph, Twitter Card
-- **Skeleton Loaders** — Shimmer placeholders while data loads
-
----
-
-## 🛠 Tech Stack
-
-| Layer | Tech |
-|---|---|
-| Frontend | Next.js 14 (App Router), TypeScript, Tailwind CSS |
-| Animations | Framer Motion, Lenis (smooth scroll) |
-| 3D Graphics | Three.js, React Three Fiber, Drei |
-| Backend | Next.js API Routes |
-| Database | PostgreSQL via Neon DB |
-| ORM | Prisma |
-| Auth | JWT (jose) + bcryptjs, HttpOnly cookies |
-| Fonts | Syne (display) + DM Sans (body) + JetBrains Mono |
-
----
-
-## ⚡ Quick Start
-
-### 1. Install dependencies
-```bash
-npm install
-```
-
-### 2. Set up environment variables
-Create a local `.env` file with your own Neon DB URL:
-```
-DATABASE_URL=<your_database_connection_url>
-JWT_SECRET=<generate_a_unique_random_secret>
-NEXT_PUBLIC_BASE_URL="http://localhost:3000"
-```
-
-### 3. Push database schema + seed data
-```bash
-# Push schema to Neon DB
-npm run db:push
-
-# Seed with your resume data (admin credentials + projects + experience + skills)
-npm run db:seed
-```
-
-### 4. Start development server
-```bash
-npm run dev
-```
-
-Portfolio live at: **http://localhost:3000**  
-Admin panel at: **http://localhost:3000/login**
-
----
-
-## 🔐 Admin Panel
-
-| Field | Value |
-|---|---|
-| URL | `/login` (not linked in navbar) |
-| Username | `hitesh` |
-| Password | Set a unique local password |
-
-After login → redirected to `/admin/dashboard`
-
-### Admin Features:
-- **Dashboard** — Stats overview & quick actions
-- **Projects** — Add/edit/delete with image upload, tech stack, GitHub/Live URLs
-- **Experience** — Add/edit/delete timeline entries
-- **About** — Update bio, photo, contact, social links
-
----
-
-## 📁 Project Structure
-
-```
-portfolio/
-├── app/
-│   ├── page.tsx              # Main portfolio (SSR, fetches all data)
-│   ├── layout.tsx            # Root layout + metadata
-│   ├── globals.css           # Global styles, CSS variables
-│   ├── login/page.tsx        # Admin login (hidden from navbar)
-│   ├── admin/
-│   │   ├── layout.tsx        # Admin layout with sidebar
-│   │   ├── dashboard/        # Stats & quick links
-│   │   ├── projects/         # Project CRUD
-│   │   ├── experience/       # Experience CRUD
-│   │   └── about/            # About editor
-│   └── api/
-│       ├── auth/login/       # POST login
-│       ├── auth/logout/      # POST logout
-│       ├── about/            # GET/PUT about
-│       ├── projects/         # GET/POST projects
-│       ├── projects/[id]/    # PUT/DELETE project
-│       ├── experiences/      # GET/POST experiences
-│       ├── experiences/[id]/ # PUT/DELETE experience
-│       ├── skills/           # GET/POST skills
-│       └── upload/           # POST image upload
-├── components/
-│   ├── three/ThreeScene.tsx  # React Three Fiber scene
-│   ├── ui/SectionHeader.tsx  # Reusable section header
-│   ├── admin/AdminSidebar.tsx
-│   ├── Navbar.tsx
-│   ├── HeroSection.tsx       # 3D hero + typewriter
-│   ├── AboutSection.tsx
-│   ├── ExperienceSection.tsx # Animated timeline
-│   ├── ProjectsSection.tsx   # Cards + live preview modal
-│   ├── SkillsSection.tsx     # Animated skill bars
-│   ├── ContactSection.tsx
-│   ├── Footer.tsx
-│   ├── CustomCursor.tsx      # Magnetic cursor
-│   └── SmoothScroll.tsx      # Lenis wrapper
-├── lib/
-│   ├── prisma.ts             # Prisma client singleton
-│   └── auth.ts               # JWT helpers
-├── hooks/
-│   └── useInView.ts          # Intersection observer hook
-├── prisma/
-│   ├── schema.prisma         # DB schema
-│   └── seed.ts               # Seed script
-├── middleware.ts             # Route protection for /admin
-├── .env                      # Environment variables
-├── tailwind.config.js
-├── next.config.js
-└── tsconfig.json
-```
-
----
-
-## 🚀 Deployment
-
-### Deploy to Vercel (Recommended)
-```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel
-
-# Set environment variables in Vercel dashboard:
-# DATABASE_URL, JWT_SECRET, NEXT_PUBLIC_BASE_URL
-```
-
-### Build locally
-```bash
+```sh
+npm ci
 npm run build
 npm start
 ```
 
----
+Use `npm run dev` for development. The public site works without a database, credentials or external APIs. Routes: home (`/`), project archive (`/projects`), and print-friendly résumé (`/resume`). Contact links open the visitor's email client or LinkedIn.
 
-## 🎨 Customization
+### Updating content and media
 
-### Colors (tailwind.config.js + globals.css)
-```css
---accent-cyan: #00e5ff;   /* Primary accent */
---accent-blue: #2979ff;   /* Secondary accent */
---accent-purple: #7c3aed; /* Tertiary accent */
-```
+Edit `lib/portfolio-content.ts` for profile details, recent experience, skills and projects. Set `featured: true` on a small number of strong projects for the home page; all curated projects appear in the archive. Each project can include a local MP4 and poster under `public/media/`, with a descriptive label. A verified LinkedIn post URL and official embed URL can also be used. Recordings are not autoplayed; video controls and labels identify what is shown.
 
-### Fonts
-- Display: **Syne** (headings)
-- Body: **DM Sans** (paragraphs)
-- Code: **JetBrains Mono** (labels, tech tags)
+The featured Novarch video is the creator’s verified original public LinkedIn post, replaying a real run. The optional second clip shows the calculator example in its public repository (a silent capture of the genuine local example UI, not a live agent run).
 
----
+### Legacy database CMS (optional)
 
-## 📧 Contact Form
+Existing Prisma schema, admin pages and APIs are retained, but the public portfolio uses the reviewed source-controlled content by default so an old database cannot silently bring back outdated CV details. To deliberately enable CMS mode, configure `DATABASE_URL`, a fresh high-entropy `JWT_SECRET` (32+ characters), and `ADMIN_PASSWORD` (12+ characters, first setup only). Back up and review existing rows first; use `npm run db:push` and `npm run db:seed` against your intended database, then set `PORTFOLIO_CONTENT_SOURCE=database`. Review the public page and any old CMS rows after migration. Curated media and engineering evidence remain in Git. The seed uses upserts for reviewed data and does not delete unrelated old rows or reset an existing admin password.
 
-The contact form is wired up with a simulated submit. To connect a real email service, update `handleSubmit` in `components/ContactSection.tsx`:
+No production DB migration is necessary for the default source-controlled site.
 
-```ts
-// Option 1: Resend
-import { Resend } from 'resend';
-const resend = new Resend(process.env.RESEND_API_KEY);
-await resend.emails.send({ from: '...', to: '...', subject: '...', html: '...' });
+### Security
 
-// Option 2: Nodemailer
-// Option 3: EmailJS (client-side, no backend needed)
-```
+Use unique credentials and never commit actual database URLs, passwords or signing keys. Rotate any credentials previously committed or shared; deleting them does not remove them from Git history. The admin authentication now requires an explicitly configured JWT signing secret and fails closed without one.
 
----
+### Verification
 
-## 🛢 Database Schema
-
-| Model | Fields |
-|---|---|
-| Admin | id, username, password |
-| About | name, title, bio, email, phone, location, avatarUrl, github, linkedin |
-| Project | title, description, imageUrl, techStack[], githubUrl, liveUrl, featured |
-| Experience | company, role, startDate, endDate, current, location, description[] |
-| Skill | name, category, level, order |
-
----
-
-Built with ❤️ by Hitesh Suthar
-
-
-### Security note
-
-Use unique local development credentials. Do not commit actual `.env` files, database URLs, passwords or signing keys. Rotate any credentials previously committed or shared; deleting them from this README does not remove them from Git history.
+With the server running at `http://127.0.0.1:3100`, the optional `scripts/smoke-portfolio.py` checks the home, archive, résumé, embed source, media file, protected CMS endpoint and narrow/mobile/desktop layouts. Install Python Playwright and its Chromium browser first, then run `python scripts/smoke-portfolio.py`. Set `PORTFOLIO_URL` or `CHROMIUM_PATH` when needed. The smoke test stubs external LinkedIn playback; open the real embed separately to validate playback.

@@ -61,7 +61,5 @@ echo "Starting development server..."
 echo ""
 echo "  Portfolio:  http://localhost:3000"
 echo "  Admin:      http://localhost:3000/login"
-echo "  Username:   hitesh"
-echo "  Password:   kk21kk21"
 echo ""
 npm run dev
